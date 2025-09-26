@@ -32,7 +32,7 @@ class MongoFirmographicTool(BaseTool):
     name = "MongoFirmographicTool"
     description = "Fetches firmographic data from MongoDB Submission_Intake database for specified case_id(s). Returns company information including name, address, website, SIC codes, and target dates. Supports both single and batch queries."
     requires_env_vars = [
-        "MONGODB_CONNECTION_STRING: MongoDB connection string (e.g., mongodb+srv://user:pass@cluster.mongodb.net/)"
+        "raj_test_connection: MongoDB connection string (e.g., mongodb+srv://user:pass@cluster.mongodb.net/)"
     ]
     dependencies = [("pymongo", "pymongo")]
     uses_llm = False
@@ -117,7 +117,7 @@ class MongoFirmographicTool(BaseTool):
     respond_back_to_agent = True
     response_type = "json"
     call_back_url = None
-    database_config_uri = "MONGODB_CONNECTION_STRING"
+    database_config_uri = "raj_test_connection"
     
     # BUSINESS RULES AND CONFIGURATION
     _business_rules = {
@@ -253,7 +253,7 @@ class MongoFirmographicTool(BaseTool):
             # Get connection string from environment if not provided
             if not self.connection_string:
                 import os
-                self.connection_string = os.getenv('MONGODB_CONNECTION_STRING')
+                self.connection_string = os.getenv('raj_test_connection')
                 
             if not self.connection_string:
                 logger.error("MongoDB connection string not found in environment variables")
